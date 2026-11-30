@@ -1,43 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-11-30T13:58:14Z",
+  "updated": "2026-11-30T14:05:45Z",
   "regions": [
-    {
-      "id": "romania",
-      "name": "Romania",
-      "bbox": [
-        20.26,
-        43.62,
-        29.72,
-        48.27
-      ],
-      "maxzoom": 13,
-      "version": "20261123",
-      "files": [
-        {
-          "role": "basemap",
-          "transfer_name": "romania.pmtiles",
-          "installed_name": "romania.pmtiles",
-          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-romania-20261123-45179212557/romania.pmtiles",
-          "transfer_bytes": 218335951,
-          "transfer_sha256": "f7ab7aac865d8963901af1b38ef3b163c437947a24b48caebc7ffd37ff687804",
-          "installed_bytes": 218335951,
-          "installed_sha256": "f7ab7aac865d8963901af1b38ef3b163c437947a24b48caebc7ffd37ff687804",
-          "compression": "identity"
-        },
-        {
-          "role": "graph",
-          "transfer_name": "romania.graph.bin.gz",
-          "installed_name": "romania.graph.bin",
-          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-romania-20261123-45179212557/romania.graph.bin.gz",
-          "transfer_bytes": 187365046,
-          "transfer_sha256": "8bf53c622761962594afd646b822eb626d4ef5b461ef79f999a3fd51ba155d6a",
-          "installed_bytes": 463187973,
-          "installed_sha256": "d1f67c88b71ecb19a580751b889786b7a4666c150f4bcbd186e732c6d86b08fa",
-          "compression": "gzip"
-        }
-      ]
-    },
     {
       "id": "moldova",
       "name": "Moldova",
@@ -70,6 +34,42 @@
           "transfer_sha256": "7d86536c0e19f1b067b881cd70961c7f0371342e5fac641e31a56129954c5961",
           "installed_bytes": 110874027,
           "installed_sha256": "a2648cc4bb398a83d97c74f9ecdc4a8c81537bd1603305042681310d2863b001",
+          "compression": "gzip"
+        }
+      ]
+    },
+    {
+      "id": "romania",
+      "name": "Romania",
+      "bbox": [
+        20.26,
+        43.62,
+        29.72,
+        48.27
+      ],
+      "maxzoom": 13,
+      "version": "20261130",
+      "files": [
+        {
+          "role": "basemap",
+          "transfer_name": "romania.pmtiles",
+          "installed_name": "romania.pmtiles",
+          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-romania-20261130-46432632471/romania.pmtiles",
+          "transfer_bytes": 218409984,
+          "transfer_sha256": "4ec4e5a9db08b8e6a6383a3f3ff0d1bce311970e79601d9c06b23944826cf75a",
+          "installed_bytes": 218409984,
+          "installed_sha256": "4ec4e5a9db08b8e6a6383a3f3ff0d1bce311970e79601d9c06b23944826cf75a",
+          "compression": "identity"
+        },
+        {
+          "role": "graph",
+          "transfer_name": "romania.graph.bin.gz",
+          "installed_name": "romania.graph.bin",
+          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-romania-20261130-46432632471/romania.graph.bin.gz",
+          "transfer_bytes": 187466916,
+          "transfer_sha256": "2e25441338411f1689aa366d5734a7c9b9b985417fcce957586ce76614ecfb01",
+          "installed_bytes": 463433875,
+          "installed_sha256": "da1402df77b0617040f5e82d6a9f8962dfd8d4f082fabd1ec52af18e1cebd1d5",
           "compression": "gzip"
         }
       ]
