@@ -1,43 +1,7 @@
 {
   "schema": 1,
-  "updated": "2026-11-30T14:05:45Z",
+  "updated": "2026-12-07T13:47:43Z",
   "regions": [
-    {
-      "id": "moldova",
-      "name": "Moldova",
-      "bbox": [
-        26.6,
-        45.4,
-        30.2,
-        48.5
-      ],
-      "maxzoom": 14,
-      "version": "20261130",
-      "files": [
-        {
-          "role": "basemap",
-          "transfer_name": "moldova.pmtiles",
-          "installed_name": "moldova.pmtiles",
-          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-moldova-20261130-46432632471/moldova.pmtiles",
-          "transfer_bytes": 93217230,
-          "transfer_sha256": "0c100cb6c17e5b4569564772bd04fa2a14ca710612d4a8c459d93cee6815086b",
-          "installed_bytes": 93217230,
-          "installed_sha256": "0c100cb6c17e5b4569564772bd04fa2a14ca710612d4a8c459d93cee6815086b",
-          "compression": "identity"
-        },
-        {
-          "role": "graph",
-          "transfer_name": "moldova.graph.bin.gz",
-          "installed_name": "moldova.graph.bin",
-          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-moldova-20261130-46432632471/moldova.graph.bin.gz",
-          "transfer_bytes": 44625072,
-          "transfer_sha256": "7d86536c0e19f1b067b881cd70961c7f0371342e5fac641e31a56129954c5961",
-          "installed_bytes": 110874027,
-          "installed_sha256": "a2648cc4bb398a83d97c74f9ecdc4a8c81537bd1603305042681310d2863b001",
-          "compression": "gzip"
-        }
-      ]
-    },
     {
       "id": "romania",
       "name": "Romania",
@@ -70,6 +34,42 @@
           "transfer_sha256": "2e25441338411f1689aa366d5734a7c9b9b985417fcce957586ce76614ecfb01",
           "installed_bytes": 463433875,
           "installed_sha256": "da1402df77b0617040f5e82d6a9f8962dfd8d4f082fabd1ec52af18e1cebd1d5",
+          "compression": "gzip"
+        }
+      ]
+    },
+    {
+      "id": "moldova",
+      "name": "Moldova",
+      "bbox": [
+        26.6,
+        45.4,
+        30.2,
+        48.5
+      ],
+      "maxzoom": 14,
+      "version": "20261207",
+      "files": [
+        {
+          "role": "basemap",
+          "transfer_name": "moldova.pmtiles",
+          "installed_name": "moldova.pmtiles",
+          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-moldova-20261207-47832906354/moldova.pmtiles",
+          "transfer_bytes": 93254223,
+          "transfer_sha256": "c756fdec61289272a8db458b3f93a4ae55887c925873ba3d0c502005fa1589c3",
+          "installed_bytes": 93254223,
+          "installed_sha256": "c756fdec61289272a8db458b3f93a4ae55887c925873ba3d0c502005fa1589c3",
+          "compression": "identity"
+        },
+        {
+          "role": "graph",
+          "transfer_name": "moldova.graph.bin.gz",
+          "installed_name": "moldova.graph.bin",
+          "url": "https://github.com/Prince-of-Nothing/pinpoint-maps/releases/download/data-moldova-20261207-47832906354/moldova.graph.bin.gz",
+          "transfer_bytes": 44638330,
+          "transfer_sha256": "62db7332a85997e22aa514c6f94d36cf862f8ecde61a9002e085994314c9cc97",
+          "installed_bytes": 110904483,
+          "installed_sha256": "b4df648d202cdffeb6f82ebe68a154a11173353bbcdcf63e2cbb34e12010224c",
           "compression": "gzip"
         }
       ]
