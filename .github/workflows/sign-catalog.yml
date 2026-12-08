@@ -1,0 +1,75 @@
+name: sign-catalog
+
+# Signs catalog.json on main with the Ed25519 key the app pins, and publishes
+# catalog.json.sig beside it. The private key is a secret of the
+# catalog-signing environment, which needs the owner's approval before every
+# run. build-region.yml calls this after each region build; it can also be run
+# by hand from the Actions tab.
+#
+# The signature is checked against scripts/catalog-signing.pub.pem before it is
+# pushed, so a wrong key fails the run instead of publishing a catalog the app
+# would refuse.
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-sign
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    name: sign catalog.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: catalog-signing
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Sign catalog.json and publish catalog.json.sig
+        env:
+          SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SIGNING_KEY" ]]; then
+            echo "::error::CATALOG_SIGNING_KEY is not set in the catalog-signing environment"
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/catalog-signing.pem"
+          printf '%s\n' "$SIGNING_KEY" > "$key"
+          trap 'rm -f "$key"' EXIT
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            # Sign the newest catalog. A region job may have pushed a new one
+            # while this run waited for approval, so start from origin/main.
+            git fetch --quiet origin main
+            git reset --quiet --hard FETCH_HEAD
+            node scripts/validate-catalog.mjs
+            openssl pkeyutl -sign -inkey "$key" -rawin -in catalog.json -out "$RUNNER_TEMP/catalog.sig.bin"
+            openssl base64 -A -in "$RUNNER_TEMP/catalog.sig.bin" -out "$RUNNER_TEMP/catalog.json.sig"
+            openssl pkeyutl -verify -pubin -inkey scripts/catalog-signing.pub.pem -rawin -in catalog.json -sigfile "$RUNNER_TEMP/catalog.sig.bin"
+            if [[ -f catalog.json.sig ]] && cmp -s catalog.json.sig "$RUNNER_TEMP/catalog.json.sig"; then
+              echo "catalog.json.sig is already current"
+              exit 0
+            fi
+            mv "$RUNNER_TEMP/catalog.json.sig" catalog.json.sig
+            git add catalog.json.sig
+            git commit --quiet -m "chore: sign catalog.json"
+            if git push --quiet origin HEAD:main; then
+              echo "signature pushed on attempt $attempt"
+              exit 0
+            fi
+            echo "push lost a race on attempt $attempt; retrying"
+          done
+          echo "::error::could not push catalog.json.sig after 3 attempts"
+          exit 1
