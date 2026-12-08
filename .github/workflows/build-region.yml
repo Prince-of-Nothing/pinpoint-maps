@@ -221,3 +221,12 @@ jobs:
             Write-Output "catalog push lost a race on attempt $attempt; retrying"
           }
           throw "could not push catalog.json after 3 attempts"
+
+  # Re-signs whatever catalog.json is on main, even if one region build failed,
+  # so a rebuilt catalog is never left unsigned. Waits for the owner's approval.
+  sign:
+    name: sign catalog.json
+    needs: region
+    if: ${{ always() && !cancelled() && !inputs.dry_run }}
+    uses: ./.github/workflows/sign-catalog.yml
+    secrets: inherit
